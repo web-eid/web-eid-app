@@ -135,7 +135,7 @@ border-radius: 2px;
 #titleLabel {
 color: #003168;
 font-size: 20px;
-font-weight: bold;
+font-weight: 700;
 }
 #selectCertificateOriginLabel, #pinInputOriginLabel {
 color: #607496;
