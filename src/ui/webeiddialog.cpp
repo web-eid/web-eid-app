@@ -39,7 +39,6 @@ public:
     observer_ptr<QRegularExpressionValidator> pinInputValidator;
     observer_ptr<QTimeLine> pinTimeoutTimer;
     observer_ptr<QButtonGroup> selectionGroup;
-    observer_ptr<QToolButton> langButton;
 };
 
 WebEidDialog::WebEidDialog(QWidget* parent) : WebEidUI(parent), ui(new Private)
@@ -61,15 +60,7 @@ WebEidDialog::WebEidDialog(QWidget* parent) : WebEidUI(parent), ui(new Private)
         return tr("Version: %1").arg(QApplication::applicationVersion());
     });
 
-    ui->langButton = new QToolButton(this);
-    ui->langButton->setObjectName("langButton");
-    ui->langButton->setText(tr("EN", "Active language"));
-    ui->langButton->setAccessibleName(tr("English", "Active language accessible"));
     ui->langButton->setIcon(pixmap("lang"_L1));
-    ui->langButton->setIconSize(QSize(20, 20));
-    ui->langButton->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
-    ui->langButton->setCursor(QCursor(Qt::PointingHandCursor));
-    ui->langButton->setLayoutDirection(Qt::RightToLeft);
     connect(ui->langButton, &QToolButton::clicked, this,
             [this] { (new LanguageSelect(this))->open(); });
 
@@ -171,6 +162,7 @@ void WebEidDialog::forceClose()
 void WebEidDialog::showAboutPage()
 {
     auto* d = new WebEidDialog();
+    d->setTrText(d->ui->titleLabel, QT_TR_NOOP("About Web eID"));
     d->ui->helpButton->hide();
     d->ui->aboutAlert->hide();
     auto* app = qApp;
@@ -194,7 +186,7 @@ void WebEidDialog::showAboutPage()
 void WebEidDialog::showFatalErrorPage()
 {
     auto* d = new WebEidDialog();
-    d->setTrText(d->ui->messagePageTitleLabel, QT_TR_NOOP("Operation failed"));
+    d->setTrText(d->ui->titleLabel, QT_TR_NOOP("Operation failed"));
     d->ui->fatalError->show();
     d->ui->fatalHelp->show();
     d->ui->connectCardLabel->hide();
@@ -214,7 +206,9 @@ void WebEidDialog::showWaitingForCardPage(const CommandType commandType)
     // Don't show OK button while waiting for card operation or connect card.
     ui->okButton->hide();
 
+    setTrText(ui->titleLabel, QT_TR_NOOP("Waiting for card"));
     ui->pageStack->setCurrentIndex(int(Page::WAITING));
+    resizeHeight();
 }
 
 QString WebEidDialog::getPin()
@@ -234,7 +228,7 @@ void WebEidDialog::onSmartCardStatusUpdate(const RetriableError status)
     currentCommand = CommandType::INSERT_CARD;
 
     setTrText(ui->connectCardLabel, std::get<0>(retriableErrorToTextTitleAndIcon(status)));
-    setTrText(ui->messagePageTitleLabel, std::get<1>(retriableErrorToTextTitleAndIcon(status)));
+    setTrText(ui->titleLabel, std::get<1>(retriableErrorToTextTitleAndIcon(status)));
     ui->cardChipIcon->setPixmap(pixmap(std::get<2>(retriableErrorToTextTitleAndIcon(status))));
 
     // In case the insert card page is not shown, switch back to it.
@@ -255,6 +249,7 @@ void WebEidDialog::onMultipleCertificatesReady(
 {
     setupOrigin(origin);
     setupCertificateAndPinInfo(certAndPinInfos);
+    setTrText(ui->titleLabel, QT_TR_NOOP("Select a certificate"));
 
     switch (currentCommand) {
     case CommandType::GET_SIGNING_CERTIFICATE:
@@ -313,6 +308,7 @@ void WebEidDialog::onSingleCertificateReady(const QUrl& origin,
     switch (currentCommand) {
     case CommandType::GET_SIGNING_CERTIFICATE:
         setupCertificateAndPinInfo({certAndPinInfo});
+        setTrText(ui->titleLabel, QT_TR_NOOP("Select a certificate"));
         setupOK([this, certAndPinInfo] {
             ui->okButton->setDisabled(true);
             emit accepted(certAndPinInfo);
@@ -322,7 +318,7 @@ void WebEidDialog::onSingleCertificateReady(const QUrl& origin,
         return;
     case CommandType::AUTHENTICATE:
         ui->pinInputCertificateInfo->setCertificateInfo(certAndPinInfo);
-        setTrText(ui->pinInputPageTitleLabel, QT_TR_NOOP("Authenticate"));
+        setTrText(ui->titleLabel, QT_TR_NOOP("Authenticate"));
         setTrText(ui->pinInputDescriptionLabel,
                   QT_TR_NOOP("By authenticating, I agree to the transfer of my name and personal "
                              "identification code to the service provider."));
@@ -335,7 +331,7 @@ void WebEidDialog::onSingleCertificateReady(const QUrl& origin,
         break;
     case CommandType::SIGN:
         ui->pinInputCertificateInfo->setCertificateInfo(certAndPinInfo);
-        setTrText(ui->pinInputPageTitleLabel, QT_TR_NOOP("Signing"));
+        setTrText(ui->titleLabel, QT_TR_NOOP("Signing"));
         setTrText(
             ui->pinInputDescriptionLabel,
             QT_TR_NOOP("By signing, I agree to the transfer of my name and personal identification "
@@ -365,6 +361,7 @@ void WebEidDialog::onSingleCertificateReady(const QUrl& origin,
     }
 
     ui->pageStack->setCurrentIndex(int(Page::PIN_INPUT));
+    resizeHeight();
 }
 
 void WebEidDialog::onRetry(const RetriableError error)
@@ -441,15 +438,8 @@ bool WebEidDialog::event(QEvent* event)
     switch (event->type()) {
     case QEvent::LanguageChange:
         ui->retranslateUi(this);
-        ui->langButton->setText(tr("EN", "Active language"));
-        ui->langButton->setAccessibleName(tr("English", "Active language accessible"));
         emit languageChange();
         resizeHeight();
-        break;
-    case QEvent::Resize:
-        ui->dialogContent->layout()->activate();
-        ui->langButton->move(width() - ui->langButton->width() - 20,
-                             ui->pageStack->mapTo(this, QPoint(0, 0)).y() - 20);
         break;
     default:
         break;
@@ -461,7 +451,7 @@ template <typename Text>
 void WebEidDialog::onRetryImpl(Text text)
 {
     setTrText(ui->connectCardLabel, std::forward<Text>(text));
-    setTrText(ui->messagePageTitleLabel, QT_TR_NOOP("Operation failed"));
+    setTrText(ui->titleLabel, QT_TR_NOOP("Operation failed"));
     ui->cardChipIcon->setPixmap(pixmap("id-card-err"_L1));
     setupOK(&WebEidDialog::retry, QT_TR_NOOP("Try again"), true);
     ui->pageStack->setCurrentIndex(int(Page::ALERT));
@@ -691,8 +681,19 @@ void WebEidDialog::showPinInputWarning(bool show)
 
 void WebEidDialog::resizeHeight()
 {
-    ui->pageStack->setFixedHeight(ui->pageStack->currentWidget()->sizeHint().height());
-    adjustSize();
+    // sizeHint() of word-wrapped labels assumes a narrower width than the page has.
+    const auto* page = ui->pageStack->currentWidget();
+    ui->pageStack->setFixedHeight(page->hasHeightForWidth()
+                                      ? page->heightForWidth(ui->pageStack->width())
+                                      : page->sizeHint().height());
+    // The new height reaches the dialog layout only through a posted LayoutRequest; activate both
+    // layouts now, otherwise the old size hint and minimum height keep the dialog from shrinking.
+    ui->dialogContent->layout()->activate();
+    layout()->activate();
+    // adjustSize() computes the height for sizeHint().width(), which is narrower than the minimum
+    // width, so word-wrapped labels would add empty lines.
+    const int width = std::max(minimumWidth(), sizeHint().width());
+    resize(width, hasHeightForWidth() ? heightForWidth(width) : sizeHint().height());
 }
 
 void WebEidDialog::openUrl(const QString& url)
