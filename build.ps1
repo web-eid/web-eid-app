@@ -8,7 +8,7 @@ param(
   [string]$build_number = $(if ($null -eq $env:BUILD_NUMBER) {"0"} else {$env:BUILD_NUMBER}),
   [string]$version = (Select-String -Path "$webeid/CMakeLists.txt" -Pattern 'project\(web-eid VERSION (\d+\.\d+\.\d+)').Matches[0].Groups[1].Value + ".$build_number",
   [bool]$crosscompile = ($env:PROCESSOR_ARCHITECTURE -eq "AMD64"),
-  [string]$qt_dir = "C:\Qt\6.11.2",
+  [string]$qt_dir = "C:\Qt\6.12.1",
   [string]$qt_x64 = "$qt_dir\msvc2022_64",
   [string]$qt_arm64 = $(if ($crosscompile -and (Test-Path "$qt_dir\msvc2022_arm64_cross_compiled")) { "$qt_dir\msvc2022_arm64_cross_compiled" } else { "$qt_dir\msvc2022_arm64" }),
   [string]$buildtype = "RelWithDebInfo",
@@ -18,28 +18,36 @@ param(
 
 $ErrorActionPreference = "Stop"
 
+# Native commands report failure only through their exit code
+function Invoke-Checked([scriptblock]$command) {
+  & $command
+  if($LASTEXITCODE -ne 0) {
+    exit $LASTEXITCODE
+  }
+}
+
 $installWixExtensions = $false
 if(!(Get-Command wix -ErrorAction SilentlyContinue)) {
-  & dotnet tool install --global --version 7.0.0 wix
+  Invoke-Checked { & dotnet tool install --global --version 7.0.1 wix }
   $installWixExtensions = $true
 }
 
 if($acceptWixEULA) {
-  & wix eula accept wix7
+  Invoke-Checked { & wix eula accept wix7 }
 }
 
 if($installWixExtensions) {
-  & wix extension add -g WixToolset.UI.wixext/7.0.0
-  & wix extension add -g WixToolset.Util.wixext/7.0.0
-  & wix extension add -g WixToolset.BootstrapperApplications.wixext/7.0.0
+  Invoke-Checked { & wix extension add -g WixToolset.UI.wixext/7.0.1 }
+  Invoke-Checked { & wix extension add -g WixToolset.Util.wixext/7.0.1 }
+  Invoke-Checked { & wix extension add -g WixToolset.BootstrapperApplications.wixext/7.0.1 }
 }
 
 if(!(Test-Path -Path $vcpkgroot)) {
   $vcpkgroot = "$webeid\vcpkg"
   $vcpkgBaseline = (Get-Content -Raw "$webeid\lib\libelectronic-id\vcpkg.json" | ConvertFrom-Json).'builtin-baseline'
-  & git clone --filter=blob:none --no-checkout https://github.com/microsoft/vcpkg $vcpkgroot
-  & git -C $vcpkgroot checkout --detach $vcpkgBaseline
-  & $vcpkgroot\bootstrap-vcpkg.bat
+  Invoke-Checked { & git clone --filter=blob:none --no-checkout https://github.com/microsoft/vcpkg $vcpkgroot }
+  Invoke-Checked { & git -C $vcpkgroot checkout --detach $vcpkgBaseline }
+  Invoke-Checked { & $vcpkgroot\bootstrap-vcpkg.bat }
 }
 
 $vcvars = "${env:VSINSTALLDIR}VC\Auxiliary\Build\vcvarsall.bat"
@@ -56,9 +64,11 @@ foreach ($arch in @("x64", "arm64")) {
   $qt_path = if ($arch -eq "arm64") { $qt_arm64 } else { $qt_x64 }
 
   $vsarch = if ($arch -eq "arm64") { if ($crosscompile) { "amd64_arm64" } else { "arm64" } } else { "amd64" }
-  cmd /c "`"$vcvars`" $vsarch && set" | Where-Object { $_ -match '=' } | ForEach-Object {
-    $name, $value = $_ -split '=', 2
-    [System.Environment]::SetEnvironmentVariable($name, $value)
+  Invoke-Checked {
+    cmd /c "`"$vcvars`" $vsarch && set" | Where-Object { $_ -match '=' } | ForEach-Object {
+      $name, $value = $_ -split '=', 2
+      [System.Environment]::SetEnvironmentVariable($name, $value)
+    }
   }
 
   $cmakeargs = @(
@@ -75,16 +85,16 @@ foreach ($arch in @("x64", "arm64")) {
   }
   if ($sign) { $cmakeargs += "-DSIGNCERT=$sign" }
 
-  & $cmake @cmakeargs
-  & $cmake --build $buildpath --config $buildtype
-  & $cmake --build $buildpath --config $buildtype --target installer
+  Invoke-Checked { & $cmake @cmakeargs }
+  Invoke-Checked { & $cmake --build $buildpath --config $buildtype }
+  Invoke-Checked { & $cmake --build $buildpath --config $buildtype --target installer }
 
   $msi[$arch] = "$buildpath\src\app\$buildtype\web-eid_$version.$arch"
 }
 
 # Bundle
 $bundle = "$webeid\build\web-eid_$version.exe"
-& wix build -nologo `
+Invoke-Checked { & wix build -nologo `
   -ext WixToolset.BootstrapperApplications.wixext `
   -ext WixToolset.Util.wixext `
   -d webeid_x64="$($msi['x64'])" `
@@ -92,16 +102,16 @@ $bundle = "$webeid\build\web-eid_$version.exe"
   -d MSI_VERSION=$version `
   -d path="$webeid\install" `
   "$webeid\install\plugins.wxs" `
-  -o $bundle
+  -o $bundle }
 
 if ($sign) {
   $signargs = @("sign", "/a", "/v", "/s", "MY", "/n", $sign,
     "/fd", "SHA256", "/du", "http://installer.id.ee",
     "/tr", "http://timestamp.digicert.com", "/td", "SHA256")
   $engine = "$webeid\build\web-eid_$version.engine.exe"
-  & wix burn detach -nologo $bundle -engine $engine
-  & signtool.exe @signargs $engine
-  & wix burn reattach -nologo $bundle -engine $engine -o $bundle
-  & signtool.exe @signargs $bundle
+  Invoke-Checked { & wix burn detach -nologo $bundle -engine $engine }
+  Invoke-Checked { & signtool.exe @signargs $engine }
+  Invoke-Checked { & wix burn reattach -nologo $bundle -engine $engine -o $bundle }
+  Invoke-Checked { & signtool.exe @signargs $bundle }
   Remove-Item $engine
 }
