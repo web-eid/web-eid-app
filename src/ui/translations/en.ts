@@ -13,13 +13,6 @@
     </message>
 </context>
 <context>
-    <name>CertificateButton</name>
-    <message>
-        <source>%1 Issuer: %2 Valid: %3 to %4</source>
-        <translation>%1 Issuer: %2 Valid: %3 to %4</translation>
-    </message>
-</context>
-<context>
     <name>CertificateWidget</name>
     <message>
         <source> (Not effective)</source>
@@ -107,10 +100,6 @@
         <source>Select a certificate</source>
         <translation>Select a certificate</translation>
     </message>
-    <message>
-        <source>PIN is locked. Unblock and try again.</source>
-        <translation>PIN is locked. Unblock and try again.</translation>
-    </message>
     <message numerus="yes">
         <source>The PIN has been entered incorrectly at least once. %n attempts left.</source>
         <translation>
@@ -190,6 +179,36 @@
         <translation>PIN entry disabled</translation>
     </message>
     <message>
+        <source>Signing with an ID-card isn&apos;t possible yet. PIN2 code must be changed in DigiDoc4 application in order to sign.</source>
+        <translation>Signing with an ID-card isn&apos;t possible yet. PIN2 code must be changed in DigiDoc4 application in order to sign.</translation>
+    </message>
+    <message>
+        <source>Additional information</source>
+        <translation>Additional information</translation>
+    </message>
+    <message>
+        <source>https://www.id.ee/en/article/changing-id-card-pin-codes-and-puk-code/</source>
+        <translation>https://www.id.ee/en/article/changing-id-card-pin-codes-and-puk-code/</translation>
+    </message>
+    <message numerus="yes">
+        <source>PIN1 is blocked because it was entered incorrectly %n times.</source>
+        <translation>
+            <numerusform>PIN1 is blocked because it was entered incorrectly %n time.</numerusform>
+            <numerusform>PIN1 is blocked because it was entered incorrectly %n times.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>PIN2 is blocked because it was entered incorrectly %n times.</source>
+        <translation>
+            <numerusform>PIN2 is blocked because it was entered incorrectly %n time.</numerusform>
+            <numerusform>PIN2 is blocked because it was entered incorrectly %n times.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Cancel blocking</source>
+        <translation>Cancel blocking</translation>
+    </message>
+    <message>
         <source>Card driver error. Please try again.</source>
         <translation>Card driver error. Please try again.</translation>
     </message>
@@ -224,10 +243,6 @@
     <message>
         <source>Try again</source>
         <translation>Try again</translation>
-    </message>
-    <message>
-        <source>Signing with an ID-card isn&apos;t possible yet. PIN2 code must be changed in DigiDoc4 application in order to sign. &lt;a href=&quot;https://www.id.ee/en/article/changing-id-card-pin-codes-and-puk-code/&quot;&gt;Additional information&lt;/a&gt;</source>
-        <translation>Signing with an ID-card isn&apos;t possible yet. PIN2 code must be changed in DigiDoc4 application in order to sign. &lt;a href=&quot;https://www.id.ee/en/article/changing-id-card-pin-codes-and-puk-code/&quot;&gt;Additional information&lt;/a&gt;</translation>
     </message>
     <message>
         <source>Cancel</source>

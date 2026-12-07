@@ -13,13 +13,6 @@
     </message>
 </context>
 <context>
-    <name>CertificateButton</name>
-    <message>
-        <source>%1 Issuer: %2 Valid: %3 to %4</source>
-        <translation>%1 Vydavateľ: %2 Platný: %3 až %4</translation>
-    </message>
-</context>
-<context>
     <name>CertificateWidget</name>
     <message>
         <source> (Not effective)</source>
@@ -107,10 +100,6 @@
         <source>Select a certificate</source>
         <translation>Vyberte certifikát</translation>
     </message>
-    <message>
-        <source>PIN is locked. Unblock and try again.</source>
-        <translation>PIN je uzamknutý. Odblokujte ho a skúste operáciu znova.</translation>
-    </message>
     <message numerus="yes">
         <source>The PIN has been entered incorrectly at least once. %n attempts left.</source>
         <translation>
@@ -192,6 +181,38 @@
         <translation>Zadávanie PIN je zakázané</translation>
     </message>
     <message>
+        <source>Signing with an ID-card isn&apos;t possible yet. PIN2 code must be changed in DigiDoc4 application in order to sign.</source>
+        <translation>Podpisovanie pomocou ID karty ešte nie je možné. Na podpisovanie je potrebné zmeniť kód PIN2 v aplikácii DigiDoc4.</translation>
+    </message>
+    <message>
+        <source>Additional information</source>
+        <translation>Ďalšie informácie</translation>
+    </message>
+    <message>
+        <source>https://www.id.ee/en/article/changing-id-card-pin-codes-and-puk-code/</source>
+        <translation>https://www.id.ee/en/article/changing-id-card-pin-codes-and-puk-code/</translation>
+    </message>
+    <message numerus="yes">
+        <source>PIN1 is blocked because it was entered incorrectly %n times.</source>
+        <translation>
+            <numerusform>PIN1 je blokovaný, pretože bol zadaný nesprávne %n raz.</numerusform>
+            <numerusform>PIN1 je blokovaný, pretože bol zadaný nesprávne %n razy.</numerusform>
+            <numerusform>PIN1 je blokovaný, pretože bol zadaný nesprávne %n razov.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>PIN2 is blocked because it was entered incorrectly %n times.</source>
+        <translation>
+            <numerusform>PIN2 je blokovaný, pretože bol zadaný nesprávne %n raz.</numerusform>
+            <numerusform>PIN2 je blokovaný, pretože bol zadaný nesprávne %n razy.</numerusform>
+            <numerusform>PIN2 je blokovaný, pretože bol zadaný nesprávne %n razov.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Cancel blocking</source>
+        <translation>Zrušiť blokovanie</translation>
+    </message>
+    <message>
         <source>Card driver error. Please try again.</source>
         <translation>Chyba ovládača karty. Skúste to prosím znova.</translation>
     </message>
@@ -226,10 +247,6 @@
     <message>
         <source>Try again</source>
         <translation>Skúste to znova</translation>
-    </message>
-    <message>
-        <source>Signing with an ID-card isn&apos;t possible yet. PIN2 code must be changed in DigiDoc4 application in order to sign. &lt;a href=&quot;https://www.id.ee/en/article/changing-id-card-pin-codes-and-puk-code/&quot;&gt;Additional information&lt;/a&gt;</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Cancel</source>

@@ -13,13 +13,6 @@
     </message>
 </context>
 <context>
-    <name>CertificateButton</name>
-    <message>
-        <source>%1 Issuer: %2 Valid: %3 to %4</source>
-        <translation>%1 Väljaandja: %2 Kehtib: %3 kuni %4</translation>
-    </message>
-</context>
-<context>
     <name>CertificateWidget</name>
     <message>
         <source> (Not effective)</source>
@@ -107,10 +100,6 @@
         <source>Select a certificate</source>
         <translation>Vali sertifikaat</translation>
     </message>
-    <message>
-        <source>PIN is locked. Unblock and try again.</source>
-        <translation>PIN-kood on lukus. Tühista blokeering ja proovi uuesti.</translation>
-    </message>
     <message numerus="yes">
         <source>The PIN has been entered incorrectly at least once. %n attempts left.</source>
         <translation>
@@ -140,6 +129,36 @@
     <message>
         <source>PIN entry disabled</source>
         <translation>PIN&apos;i sisestamine on keelatud</translation>
+    </message>
+    <message>
+        <source>Signing with an ID-card isn&apos;t possible yet. PIN2 code must be changed in DigiDoc4 application in order to sign.</source>
+        <translation>ID-kaardiga allkirjastamine ei ole veel võimalik. Allkirjastamiseks tuleb DigiDoc4 rakenduses PIN2-koodi muuta.</translation>
+    </message>
+    <message>
+        <source>Additional information</source>
+        <translation>Lisainfo</translation>
+    </message>
+    <message>
+        <source>https://www.id.ee/en/article/changing-id-card-pin-codes-and-puk-code/</source>
+        <translation>https://www.id.ee/artikkel/id-kaardi-pin-ja-puk-koodide-muutmine/</translation>
+    </message>
+    <message numerus="yes">
+        <source>PIN1 is blocked because it was entered incorrectly %n times.</source>
+        <translation>
+            <numerusform>PIN1 on blokeeritud, kuna PIN1-koodi on sisestatud %n kord valesti.</numerusform>
+            <numerusform>PIN1 on blokeeritud, kuna PIN1-koodi on sisestatud %n korda valesti.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>PIN2 is blocked because it was entered incorrectly %n times.</source>
+        <translation>
+            <numerusform>PIN2 on blokeeritud, kuna PIN2-koodi on sisestatud %n kord valesti.</numerusform>
+            <numerusform>PIN2 on blokeeritud, kuna PIN2-koodi on sisestatud %n korda valesti.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Cancel blocking</source>
+        <translation>Tühista blokeering</translation>
     </message>
     <message>
         <source>Launch the Smart Card service</source>
@@ -224,10 +243,6 @@
     <message>
         <source>Try again</source>
         <translation>Proovi uuesti</translation>
-    </message>
-    <message>
-        <source>Signing with an ID-card isn&apos;t possible yet. PIN2 code must be changed in DigiDoc4 application in order to sign. &lt;a href=&quot;https://www.id.ee/en/article/changing-id-card-pin-codes-and-puk-code/&quot;&gt;Additional information&lt;/a&gt;</source>
-        <translation>ID-kaardiga allkirjastamine ei ole veel võimalik. Allkirjastamiseks tuleb DigiDoc4 rakenduses PIN2-koodi muuta. &lt;a href=&quot;https://www.id.ee/artikkel/id-kaardi-pin-ja-puk-koodide-muutmine/&quot;&gt;Lisainfo&lt;/a&gt;</translation>
     </message>
     <message>
         <source>Cancel</source>

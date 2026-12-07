@@ -13,13 +13,6 @@
     </message>
 </context>
 <context>
-    <name>CertificateButton</name>
-    <message>
-        <source>%1 Issuer: %2 Valid: %3 to %4</source>
-        <translation>%1 Myöntäjä: %2 Voimassa: %3 – %4</translation>
-    </message>
-</context>
-<context>
     <name>CertificateWidget</name>
     <message>
         <source> (Not effective)</source>
@@ -103,10 +96,6 @@
         <source>Select a certificate</source>
         <translation>Valitse varmenne</translation>
     </message>
-    <message>
-        <source>PIN is locked. Unblock and try again.</source>
-        <translation>PIN koodi on lukittu. Poista esto ja yritä uudelleen.</translation>
-    </message>
     <message numerus="yes">
         <source>The PIN has been entered incorrectly at least once. %n attempts left.</source>
         <translation>
@@ -170,6 +159,36 @@
         <translation>PIN-koodin syöttö ei ole käytössä</translation>
     </message>
     <message>
+        <source>Signing with an ID-card isn&apos;t possible yet. PIN2 code must be changed in DigiDoc4 application in order to sign.</source>
+        <translation>Henkilökortilla allekirjoittaminen ei ole vielä mahdollista. Allekirjoittamista varten PIN2-koodi on vaihdettava DigiDoc4-sovelluksessa.</translation>
+    </message>
+    <message>
+        <source>Additional information</source>
+        <translation>Lisätietoa</translation>
+    </message>
+    <message>
+        <source>https://www.id.ee/en/article/changing-id-card-pin-codes-and-puk-code/</source>
+        <translation>https://www.id.ee/en/article/changing-id-card-pin-codes-and-puk-code/</translation>
+    </message>
+    <message numerus="yes">
+        <source>PIN1 is blocked because it was entered incorrectly %n times.</source>
+        <translation>
+            <numerusform>PIN1 on lukittu, koska se on syötetty väärin %n kerran.</numerusform>
+            <numerusform>PIN1 on lukittu, koska se on syötetty väärin %n kertaa.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>PIN2 is blocked because it was entered incorrectly %n times.</source>
+        <translation>
+            <numerusform>PIN2 on lukittu, koska se on syötetty väärin %n kerran.</numerusform>
+            <numerusform>PIN2 on lukittu, koska se on syötetty väärin %n kertaa.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Cancel blocking</source>
+        <translation>Poista esto</translation>
+    </message>
+    <message>
         <source>Card driver error. Please try again.</source>
         <translation>Kortinlukijan virhe. Yritä uudelleen.</translation>
     </message>
@@ -196,10 +215,6 @@
     <message>
         <source>Try again</source>
         <translation>Yritä uudelleen</translation>
-    </message>
-    <message>
-        <source>Signing with an ID-card isn&apos;t possible yet. PIN2 code must be changed in DigiDoc4 application in order to sign. &lt;a href=&quot;https://www.id.ee/en/article/changing-id-card-pin-codes-and-puk-code/&quot;&gt;Additional information&lt;/a&gt;</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Cancel</source>
