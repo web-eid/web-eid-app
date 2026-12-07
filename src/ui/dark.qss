@@ -59,7 +59,7 @@ QProgressBar::chunk {
 background-color: #008EEA;
 border-color: #003168;
 }
-#waitingPageTitleLabel, #messagePageTitleLabel, #selectCertificatePageTitleLabel, #pinInputPageTitleLabel, #aboutPageLabel  {
+#titleLabel {
 color: #FFFFFF;
 }
 #selectCertificateOriginLabel, #pinInputOriginLabel {

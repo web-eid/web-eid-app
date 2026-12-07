@@ -8,13 +8,13 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>550</width>
+    <width>500</width>
     <height>512</height>
    </rect>
   </property>
   <property name="minimumSize">
    <size>
-    <width>550</width>
+    <width>500</width>
     <height>0</height>
    </size>
   </property>
@@ -67,16 +67,16 @@ border: 0px;
 border-radius: 3px;
 max-width: 55px;
 font-size: 14px;
-padding: 8px;
+padding: 2px 8px;
 }
 CertificateButton, CertificateWidget {
 border: 1px solid transparent;
 border-radius: 4px;
-min-height: 70px;
 }
 CertificateButton {
 background-color: white;
 border-color: #E7EAEF;
+min-height: 70px;
 }
 CertificateButton:disabled {
 background-color: #F3F5F7;
@@ -132,13 +132,10 @@ QProgressBar::chunk {
 background-color: #2F70B6;
 border-radius: 2px;
 }
-#waitingPageTitleLabel, #messagePageTitleLabel, #selectCertificatePageTitleLabel, #pinInputPageTitleLabel, #aboutPageLabel {
+#titleLabel {
 color: #003168;
-font-size: 32px;
+font-size: 20px;
 font-weight: bold;
-}
-#selectCertificateDescriptionLabel, #pinInputDescriptionLabel {
-max-height: 40px;
 }
 #selectCertificateOriginLabel, #pinInputOriginLabel {
 color: #607496;
@@ -198,6 +195,7 @@ background-color: transparent;
 font-family: Roboto, Helvetica;
 font-size: 14px;
 font-weight: 400;
+padding: 0px;
 }</string>
   </property>
   <layout class="QVBoxLayout" name="WebEidDialogOuterLayout">
@@ -282,20 +280,65 @@ font-weight: 400;
     <widget class="QWidget" name="dialogContent" native="true">
      <layout class="QVBoxLayout" name="WebEidDialogLayout">
       <property name="spacing">
-       <number>30</number>
+       <number>40</number>
       </property>
       <property name="leftMargin">
-       <number>20</number>
+       <number>40</number>
       </property>
       <property name="topMargin">
-       <number>25</number>
+       <number>32</number>
       </property>
       <property name="rightMargin">
-       <number>20</number>
+       <number>40</number>
       </property>
       <property name="bottomMargin">
-       <number>20</number>
+       <number>32</number>
       </property>
+      <item>
+       <layout class="QHBoxLayout" name="titleLayout" stretch="1,0">
+        <property name="spacing">
+         <number>16</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="titleLabel">
+          <property name="focusPolicy">
+           <enum>Qt::TabFocus</enum>
+          </property>
+          <property name="text">
+           <string notr="true">Waiting for card</string>
+          </property>
+          <property name="wordWrap">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QToolButton" name="langButton">
+          <property name="cursor">
+           <cursorShape>PointingHandCursor</cursorShape>
+          </property>
+          <property name="accessibleName">
+           <string comment="Active language accessible">English</string>
+          </property>
+          <property name="layoutDirection">
+           <enum>Qt::RightToLeft</enum>
+          </property>
+          <property name="text">
+           <string comment="Active language">EN</string>
+          </property>
+          <property name="iconSize">
+           <size>
+            <width>14</width>
+            <height>14</height>
+           </size>
+          </property>
+          <property name="toolButtonStyle">
+           <enum>Qt::ToolButtonTextBesideIcon</enum>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
       <item>
        <widget class="QStackedWidget" name="pageStack">
         <property name="currentIndex">
@@ -304,7 +347,7 @@ font-weight: 400;
         <widget class="QWidget" name="waitingPage">
          <layout class="QVBoxLayout" name="waitingPageLayout">
           <property name="spacing">
-           <number>20</number>
+           <number>40</number>
           </property>
           <property name="leftMargin">
            <number>0</number>
@@ -318,30 +361,7 @@ font-weight: 400;
           <property name="bottomMargin">
            <number>0</number>
           </property>
-          <item>
-           <widget class="QLabel" name="waitingPageTitleLabel">
-            <property name="focusPolicy">
-             <enum>Qt::TabFocus</enum>
-            </property>
-            <property name="text">
-             <string>Waiting for card</string>
-            </property>
-           </widget>
-          </item>
-          <item>
-           <spacer name="waitingSpacerTop">
-            <property name="orientation">
-             <enum>Qt::Vertical</enum>
-            </property>
-            <property name="sizeHint" stdset="0">
-             <size>
-              <width>20</width>
-              <height>0</height>
-             </size>
-            </property>
-           </spacer>
-          </item>
-          <item alignment="Qt::AlignHCenter">
+          <item alignment="Qt::AlignHCenter|Qt::AlignVCenter">
            <widget class="QSvgWidget" name="waitingSpinner" native="true">
             <property name="minimumSize">
              <size>
@@ -357,25 +377,12 @@ font-weight: 400;
             </property>
            </widget>
           </item>
-          <item>
-           <spacer name="waitingSpacerBottom">
-            <property name="orientation">
-             <enum>Qt::Vertical</enum>
-            </property>
-            <property name="sizeHint" stdset="0">
-             <size>
-              <width>20</width>
-              <height>0</height>
-             </size>
-            </property>
-           </spacer>
-          </item>
          </layout>
         </widget>
         <widget class="QWidget" name="messagePage">
          <layout class="QVBoxLayout" name="messagePageLayout">
           <property name="spacing">
-           <number>20</number>
+           <number>40</number>
           </property>
           <property name="leftMargin">
            <number>0</number>
@@ -390,22 +397,9 @@ font-weight: 400;
            <number>0</number>
           </property>
           <item>
-           <widget class="QLabel" name="messagePageTitleLabel">
-            <property name="focusPolicy">
-             <enum>Qt::TabFocus</enum>
-            </property>
-            <property name="text">
-             <string notr="true">Insert the ID-card</string>
-            </property>
-            <property name="wordWrap">
-             <bool>true</bool>
-            </property>
-           </widget>
-          </item>
-          <item>
            <layout class="QHBoxLayout" name="messageInfoLayout" stretch="0,1">
             <property name="spacing">
-             <number>10</number>
+             <number>16</number>
             </property>
             <item alignment="Qt::AlignTop">
              <widget class="QLabel" name="cardChipIcon">
@@ -503,7 +497,7 @@ font-weight: 400;
         <widget class="QWidget" name="selectCertificatePage">
          <layout class="QVBoxLayout" name="selectCertificatePageLayout">
           <property name="spacing">
-           <number>20</number>
+           <number>40</number>
           </property>
           <property name="leftMargin">
            <number>0</number>
@@ -518,26 +512,16 @@ font-weight: 400;
            <number>0</number>
           </property>
           <item>
-           <widget class="QLabel" name="selectCertificatePageTitleLabel">
-            <property name="focusPolicy">
-             <enum>Qt::TabFocus</enum>
-            </property>
-            <property name="text">
-             <string>Select a certificate</string>
-            </property>
-           </widget>
-          </item>
-          <item>
            <layout class="QVBoxLayout" name="selectCertificateLabelLayout">
             <property name="spacing">
-             <number>10</number>
+             <number>8</number>
             </property>
             <item>
              <widget class="QLabel" name="selectCertificateDescriptionLabel">
               <property name="minimumSize">
                <size>
                 <width>0</width>
-                <height>60</height>
+                <height>0</height>
                </size>
               </property>
               <property name="focusPolicy">
@@ -569,7 +553,7 @@ font-weight: 400;
           <item>
            <layout class="QVBoxLayout" name="selectCertificateInfo">
             <property name="spacing">
-             <number>6</number>
+             <number>16</number>
             </property>
            </layout>
           </item>
@@ -578,7 +562,7 @@ font-weight: 400;
         <widget class="QWidget" name="pinInputPage">
          <layout class="QVBoxLayout" name="pinInputPageLayout">
           <property name="spacing">
-           <number>20</number>
+           <number>40</number>
           </property>
           <property name="leftMargin">
            <number>0</number>
@@ -593,19 +577,9 @@ font-weight: 400;
            <number>0</number>
           </property>
           <item>
-           <widget class="QLabel" name="pinInputPageTitleLabel">
-            <property name="focusPolicy">
-             <enum>Qt::TabFocus</enum>
-            </property>
-            <property name="text">
-             <string notr="true">Authenticate</string>
-            </property>
-           </widget>
-          </item>
-          <item>
            <layout class="QVBoxLayout" name="pinInputLabelLayout">
             <property name="spacing">
-             <number>10</number>
+             <number>8</number>
             </property>
             <item>
              <widget class="QLabel" name="pinInputDescriptionLabel">
@@ -668,12 +642,15 @@ font-weight: 400;
           <item>
            <layout class="QVBoxLayout" name="pinLayout">
             <property name="spacing">
-             <number>6</number>
+             <number>8</number>
             </property>
             <item>
              <widget class="QLabel" name="pinTitleLabel">
               <property name="text">
                <string notr="true">Enter PIN1 for authentication</string>
+              </property>
+              <property name="wordWrap">
+               <bool>true</bool>
               </property>
               <property name="buddy">
                <cstring>pinInput</cstring>
@@ -727,7 +704,7 @@ font-weight: 400;
         <widget class="QWidget" name="aboutPage">
          <layout class="QVBoxLayout" name="aboutPageLayout">
           <property name="spacing">
-           <number>20</number>
+           <number>40</number>
           </property>
           <property name="leftMargin">
            <number>0</number>
@@ -742,14 +719,11 @@ font-weight: 400;
            <number>0</number>
           </property>
           <item>
-           <layout class="QGridLayout" name="aboutTitleLayout">
-            <property name="horizontalSpacing">
-             <number>20</number>
+           <layout class="QHBoxLayout" name="aboutInfoLayout" stretch="0,1">
+            <property name="spacing">
+             <number>16</number>
             </property>
-            <property name="verticalSpacing">
-             <number>2</number>
-            </property>
-            <item row="0" column="0" rowspan="2">
+            <item>
              <widget class="QLabel" name="aboutLogo">
               <property name="minimumSize">
                <size>
@@ -771,17 +745,7 @@ font-weight: 400;
               </property>
              </widget>
             </item>
-            <item row="0" column="1">
-             <widget class="QLabel" name="aboutPageLabel">
-              <property name="focusPolicy">
-               <enum>Qt::TabFocus</enum>
-              </property>
-              <property name="text">
-               <string>About Web eID</string>
-              </property>
-             </widget>
-            </item>
-            <item row="1" column="1">
+            <item>
              <widget class="QLabel" name="aboutVersion">
               <property name="text">
                <string notr="true">Version: 1.0.0</string>
@@ -855,7 +819,7 @@ font-weight: 400;
       <item>
        <layout class="QHBoxLayout" name="buttonLayout">
         <property name="spacing">
-         <number>6</number>
+         <number>8</number>
         </property>
         <item>
          <widget class="QPushButton" name="cancelButton">
