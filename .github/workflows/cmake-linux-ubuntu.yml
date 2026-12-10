@@ -13,7 +13,6 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  BUILD_TYPE: RelWithDebInfo
   BUILD_NUMBER: ${{github.run_number}}
   DEBIAN_FRONTEND: noninteractive
   DEBFULLNAME: GitHub build
@@ -29,6 +28,11 @@ jobs:
       matrix:
         container: ['22.04', '24.04', '26.04', '26.10']
         arch: ['amd64', 'arm64']
+        exclude:
+        - container: '22.04'
+          arch: arm64
+        - container: '24.04'
+          arch: arm64
 
     steps:
       - name: Install dependencies
@@ -47,11 +51,11 @@ jobs:
           persist-credentials: false
 
       - name: Configure CMake
-        run: cmake -DCMAKE_BUILD_TYPE=$BUILD_TYPE -B build -S .
+        run: cmake -B build -S .
 
       - name: Build
         run: |
-          cmake --build build --config $BUILD_TYPE --target installer
+          cmake --build build --target installer
           # Debian creates artifacts outside of project dir, copy them back to make them available in the build artifacts
           mv ../web-eid*.* build/
 

@@ -8,14 +8,6 @@
 <?define VCVER = "145" ?>
 <?elseif $(env.VisualStudioVersion) = "17.0" ?>
 <?define VCVER = "143" ?>
-<?elseif $(env.VisualStudioVersion) = "16.0" ?>
-<?define VCVER = "142" ?>
-<?endif?>
-
-<?if $(sys.BUILDARCH) = x86 ?>
-  <?define ssl_suffix = "" ?>
-<?else?>
-  <?define ssl_suffix = "-$(sys.BUILDARCH)" ?>
 <?endif?>
 
 <?if $(var.qt_suffix) = "d" ?>
@@ -38,7 +30,7 @@
     <Property Id="FIREFOXINSTALL" Value="1" />
     <MajorUpgrade AllowSameVersionUpgrades="yes" Schedule="afterInstallInitialize" DowngradeErrorMessage=
       "A newer version of [ProductName] is already installed. If you are trying to downgrade, please uninstall the newer version first." />
-    <Launch Condition="Installed OR (VersionNT &gt;= 603)" Message="[ProductName] requires Windows 8.1 or higher." />
+    <Launch Condition="Installed OR (VersionNT &gt;= 603)" Message="[ProductName] requires Windows 10 or later." />
     <ui:WixUI Id="WixUI_Minimal2" />
 
     <!-- See install/firefox-action/FirefoxAction.cs -->
@@ -81,21 +73,15 @@
         <File Source="$(var.VCPATH)\msvcp140_1$(var.qt_suffix).dll" />
         <File Source="$(var.VCPATH)\msvcp140_2$(var.qt_suffix).dll" />
         <File Source="$(var.VCPATH)\vcruntime140$(var.qt_suffix).dll" />
-<?if $(sys.BUILDARCH) != x86 ?>
         <File Source="$(var.VCPATH)\vcruntime140_1$(var.qt_suffix).dll" />
-<?endif?>
-        <File Source="$(var.ssl_path)\libcrypto-3$(var.ssl_suffix).dll" />
-        <File Source="$(var.ssl_path)\libssl-3$(var.ssl_suffix).dll" />
+        <File Source="$(var.ssl_path)\libcrypto-3-$(sys.BUILDARCH).dll" />
+        <File Source="$(var.ssl_path)\libssl-3-$(sys.BUILDARCH).dll" />
         <File Source="$(var.qt_path)\Qt6Core$(var.qt_suffix).dll" />
         <File Source="$(var.qt_path)\Qt6Gui$(var.qt_suffix).dll" />
         <File Source="$(var.qt_path)\Qt6Network$(var.qt_suffix).dll" />
         <File Source="$(var.qt_path)\Qt6Svg$(var.qt_suffix).dll" />
         <File Source="$(var.qt_path)\Qt6Widgets$(var.qt_suffix).dll" />
         <File Source="$(var.qt_path)\Qt6SvgWidgets$(var.qt_suffix).dll" />
-<?if $(sys.BUILDARCH) != arm64 ?>
-        <File Source="$(var.qt_path)\D3DCompiler_47.dll" />
-        <File Source="$(var.qt_path)\opengl32sw.dll" />
-<?endif?>
         <File Subdirectory="platforms" Source="$(var.qt_path)\..\plugins\platforms\qwindows$(var.qt_suffix).dll" />
         <File Subdirectory="styles" Source="$(var.qt_path)\..\plugins\styles\qmodernwindowsstyle$(var.qt_suffix).dll" />
         <File Subdirectory="imageformats" Source="$(var.qt_path)\..\plugins\imageformats\qsvg$(var.qt_suffix).dll" />
