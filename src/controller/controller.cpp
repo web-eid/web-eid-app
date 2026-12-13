@@ -90,7 +90,7 @@ void Controller::startCommandExecution()
     // Reader monitor thread setup.
     auto* waitForCardThread = new WaitForCardThread(this);
     connect(this, &Controller::stopCardEventMonitorThread, waitForCardThread,
-            &WaitForCardThread::requestInterruption);
+            &WaitForCardThread::stop);
     connect(waitForCardThread, &ControllerChildThread::failure, this,
             &Controller::onCriticalFailure);
     connect(waitForCardThread, &WaitForCardThread::statusUpdate, this, &Controller::statusUpdate);
@@ -281,6 +281,7 @@ void Controller::finish() noexcept
 
 void Controller::waitForChildThreads() noexcept
 {
+    emit stopCardEventMonitorThread();
     for (auto* thread : findChildren<QThread*>()) {
         qDebug() << "Interrupting thread" << uintptr_t(thread);
         thread->disconnect();
