@@ -96,7 +96,7 @@ $bundle = "$webeid\build\web-eid_$version.exe"
 
 if ($sign) {
   $signargs = @("sign", "/a", "/v", "/s", "MY", "/n", $sign,
-    "/fd", "SHA256", "/du", "http://installer.id.ee",
+    "/fd", "SHA256", "/du", "https://installer.id.ee",
     "/tr", "http://timestamp.digicert.com", "/td", "SHA256")
   $engine = "$webeid\build\web-eid_$version.engine.exe"
   & wix burn detach -nologo $bundle -engine $engine

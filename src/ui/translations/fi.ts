@@ -13,13 +13,6 @@
     </message>
 </context>
 <context>
-    <name>CertificateButton</name>
-    <message>
-        <source>%1 Issuer: %2 Valid: %3 to %4</source>
-        <translation>%1 Myöntäjä: %2 Voimassa: %3 – %4</translation>
-    </message>
-</context>
-<context>
     <name>CertificateWidget</name>
     <message>
         <source> (Not effective)</source>
@@ -198,7 +191,7 @@
         <translation>Yritä uudelleen</translation>
     </message>
     <message>
-        <source>Signing with an ID-card isn&apos;t possible yet. PIN2 code must be changed in DigiDoc4 application in order to sign. &lt;a href=&quot;https://www.id.ee/en/article/changing-id-card-pin-codes-and-puk-code/&quot;&gt;Additional information&lt;/a&gt;</source>
+        <source>Signing with an ID-card isn&apos;t possible yet. PIN2 code must be changed in DigiDoc4 application in order to sign. &lt;a href=&quot;https://www.id.ee/en/means-eid/id-card/id-card-pin-and-puk-codes&quot;&gt;Additional information&lt;/a&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -214,8 +207,8 @@
         <translation>Apu</translation>
     </message>
     <message>
-        <source>https://www.id.ee/en/article/how-to-check-that-your-id-card-reader-is-working/</source>
-        <translation>https://www.id.ee/en/article/how-to-check-that-your-id-card-reader-is-working/</translation>
+        <source>https://www.id.ee/en/id-software/id-software-computers/card-reader-information</source>
+        <translation>https://www.id.ee/en/id-software/id-software-computers/card-reader-information</translation>
     </message>
     <message>
         <source>By signing, I agree to the transfer of my name and personal identification code to the service provider.</source>
@@ -286,8 +279,8 @@
         <translation>Valitse toinen varmenne</translation>
     </message>
     <message>
-        <source>Operation failed. Make sure that the driver of the corresponding card reader is used. Read more &lt;a href=&quot;https://www.id.ee/en/article/using-pinpad-card-reader-drivers/&quot;&gt;here&lt;/a&gt;.</source>
-        <translation>Toimenpide epäonnistui. Varmista, että käytetään vastaavan kortinlukijan ajuria. Lue lisää &lt;a href=&quot;https://www.id.ee/en/article/using-pinpad-card-reader-drivers/&quot;&gt;täältä&lt;/a&gt;.</translation>
+        <source>Operation failed. Make sure that the driver of the corresponding card reader is used. Read more &lt;a href=&quot;https://www.id.ee/en/id-software/id-software-computers/card-reader-information&quot;&gt;here&lt;/a&gt;.</source>
+        <translation>Toimenpide epäonnistui. Varmista, että käytetään vastaavan kortinlukijan ajuria. Lue lisää &lt;a href=&quot;https://www.id.ee/en/id-software/id-software-computers/card-reader-information&quot;&gt;täältä&lt;/a&gt;.</translation>
     </message>
     <message>
         <source>The certificate of the ID card in the reader does not match the originally submitted certificate. Please insert the original ID card.</source>

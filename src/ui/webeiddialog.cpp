@@ -132,7 +132,7 @@ WebEidDialog::WebEidDialog(QWidget* parent) : WebEidUI(parent), ui(new Private)
         }
 #endif
         QDesktopServices::openUrl(
-            tr("https://www.id.ee/en/article/how-to-check-that-your-id-card-reader-is-working/"));
+            tr("https://www.id.ee/en/id-software/id-software-computers/card-reader-information"));
     });
 
     // Hide PIN-related widgets by default.
@@ -648,7 +648,7 @@ void WebEidDialog::setupWarning(const EidCertificateAndPinInfo& certAndPinInfo)
                 "Signing with an ID-card isn't possible yet. PIN2 code must be changed in DigiDoc4 "
                 "application in order to sign. "
                 "<a "
-                "href=\"https://www.id.ee/en/article/changing-id-card-pin-codes-and-puk-code/"
+                "href=\"https://www.id.ee/en/means-eid/id-card/id-card-pin-and-puk-codes"
                 "\">Additional information</a>"));
     }
     resizeHeight();
@@ -782,8 +782,8 @@ WebEidDialog::retriableErrorToTextTitleAndIcon(const RetriableError error) noexc
             QT_TR_NOOP(
                 "Operation failed. Make sure that the driver of the corresponding card reader is "
                 "used. Read more <a "
-                "href=\"https://www.id.ee/en/article/using-pinpad-card-reader-drivers/\">here</"
-                "a>."),
+                "href=\"https://www.id.ee/en/id-software/id-software-computers/"
+                "card-reader-information\">here</a>."),
             QT_TR_NOOP("Card driver error"), "id-card-err"_L1};
 
     case RetriableError::UNKNOWN_ERROR:
