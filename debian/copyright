@@ -33,6 +33,20 @@ Comment: Copied from CMake's Modules/MacOSXBundleInfo.plist.in,
  contributes them under the same licence, so the whole file stays BSD-3-Clause.
 License: BSD-3-Clause
 
+Files: lib/libelectronic-id/src/electronic-ids/pkcs11/pkcs11.h
+Copyright: 2006, 2007 g10 Code GmbH
+           2006 Andreas Jellinghaus
+Comment: PKCS #11 header from Scute, https://www.scute.org/
+License: permissive
+ This file is free software; as a special exception the author gives
+ unlimited permission to copy and/or distribute it, with or without
+ modifications, as long as this notice is preserved.
+ .
+ This file is distributed in the hope that it will be useful, but
+ WITHOUT ANY WARRANTY, to the extent permitted by law; without even
+ the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR
+ PURPOSE.
+
 Files: lib/libelectronic-id/src/magic_enum/magic_enum.hpp
 Copyright: 2019-2024 Daniil Goncharov <neargye@gmail.com>
 Comment: magic_enum, https://github.com/Neargye/magic_enum
@@ -62,7 +76,7 @@ License: Apache-2.0
  you may not use this file except in compliance with the License.
  You may obtain a copy of the License at
  .
-     http://www.apache.org/licenses/LICENSE-2.0
+     https://www.apache.org/licenses/LICENSE-2.0
  .
  Unless required by applicable law or agreed to in writing, software
  distributed under the License is distributed on an "AS IS" BASIS,

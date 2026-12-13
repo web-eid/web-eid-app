@@ -36,7 +36,7 @@
   <String Id="SuccessHeader" Value="Toiming õnnestus" />
   <String Id="SuccessCacheHeader" Value="Cache õnnestus" />
   <String Id="SuccessInstallHeader" Value="Tarkvara paigaldus õnnestus!" />
-  <String Id="SuccessInstallMessage" Value="Aktiveeri veebilehitsejas laiendus ID-kaardi kasutamiseks.&#xA;&#xA;1. Ava veebilehitseja&#xA;2. Ava menüüst Laiendused&#xA;3. Luba Web eID&#xA;Juhend on leitav &lt;a href=&quot;https://www.id.ee/artikkel/veebibrauserite-seadistamine-id-kaardi-kasutamiseks/&quot;&gt;siit&lt;/a&gt;." />
+  <String Id="SuccessInstallMessage" Value="Aktiveeri veebilehitsejas laiendus ID-kaardi kasutamiseks.&#xA;&#xA;1. Ava veebilehitseja&#xA;2. Ava menüüst Laiendused&#xA;3. Luba Web eID&#xA;Juhend on leitav &lt;a href=&quot;https://www.id.ee/id-tarkvara/id-tarkvara-arvutile/veebilehitsejate-seadistamine&quot;&gt;siit&lt;/a&gt;." />
   <String Id="SuccessLayoutHeader" Value="Layout successfully completed" />
   <String Id="SuccessModifyHeader" Value="Modify successfully completed" />
   <String Id="SuccessRepairHeader" Value="Tarkvara parandus õnnestus" />

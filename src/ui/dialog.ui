@@ -211,7 +211,7 @@ border: none;
 border-radius: 4px;</string>
      </property>
      <property name="text">
-      <string notr="true">Signing with an ID-card isn't possible yet. PIN2 code must be changed in DigiDoc4 application in order to sign. &lt;a href=&quot;https://www.id.ee/en/article/changing-id-card-pin-codes-and-puk-code/&quot;&gt;Additional information&lt;/a&gt;</string>
+      <string notr="true">Signing with an ID-card isn't possible yet. PIN2 code must be changed in DigiDoc4 application in order to sign. &lt;a href=&quot;https://www.id.ee/en/means-eid/id-card/id-card-pin-and-puk-codes&quot;&gt;Additional information&lt;/a&gt;</string>
      </property>
      <property name="wordWrap">
       <bool>true</bool>

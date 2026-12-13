@@ -17,7 +17,7 @@
 #ifdef Q_OS_WIN
 // On Windows, the default I/O mode is O_TEXT. Set this to O_BINARY
 // to avoid unwanted modifications of the input/output streams.
-// See http://msdn.microsoft.com/en-us/library/tw4k6df8.aspx
+// See https://msdn.microsoft.com/en-us/library/tw4k6df8.aspx
 void setIoStreamsToBinaryMode()
 {
     auto result = _setmode(_fileno(stdin), _O_BINARY);

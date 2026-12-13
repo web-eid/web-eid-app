@@ -34,7 +34,7 @@
   <String Id="SuccessRepairHeader" Value="Oprava bola úspešne dokončená." />
   <String Id="SuccessUninstallHeader" Value="Odinštalovanie bolo dokončené" />
   <String Id="SuccessInstallHeader" Value="Inštalácia bola úspešne dokončená!" />
-  <String Id="SuccessInstallMessage" Value="Povoľte rozšírenie vo webovom prehliadači pre použitie ID karty.&#xA;&#xA;1. Otvorte prehliadač&#xA;2. Prejdite na Rozšírenie&#xA;3. Povoľte Web eID&#xA;Príručku nájdete &lt;a href=&quot;https://www.id.ee/en/article/configuring-browsers-for-using-id-card/&quot;&gt;tu&lt;/a&gt;." />
+  <String Id="SuccessInstallMessage" Value="Povoľte rozšírenie vo webovom prehliadači pre použitie ID karty.&#xA;&#xA;1. Otvorte prehliadač&#xA;2. Prejdite na Rozšírenie&#xA;3. Povoľte Web eID&#xA;Príručku nájdete &lt;a href=&quot;https://www.id.ee/en/id-software/id-software-computers/configuring-web-browsers&quot;&gt;tu&lt;/a&gt;." />
   <String Id="SuccessHeader" Value="Inštalácia bola úspešná" />
   <String Id="SuccessLaunchButton" Value="&amp;Spustiť nástroj ID karty" />
   <String Id="SuccessRestartText" Value="Pred použitím softwaru musíte reštartovať počítač." />
