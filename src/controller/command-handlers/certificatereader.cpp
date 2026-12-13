@@ -30,7 +30,7 @@ EidCertificateAndPinInfo getCertificateWithStatusAndInfo(ElectronicID::ptr&& eid
     auto surName = certificate.subjectInfo("SN").join(' ');
     auto serialNumber = certificate.subjectInfo(QSslCertificate::SerialNumber).join(' ');
 
-    // http://www.etsi.org/deliver/etsi_en/319400_319499/31941201/01.01.01_60/en_31941201v010101p.pdf
+    // https://www.etsi.org/deliver/etsi_en/319400_319499/31941201/01.01.01_60/en_31941201v010101p.pdf
     if (serialNumber.size() > 6 && serialNumber.startsWith(QLatin1String("PNO"))
         && serialNumber[5] == '-')
         serialNumber.remove(0, 6);
