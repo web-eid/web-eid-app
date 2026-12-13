@@ -13,13 +13,6 @@
     </message>
 </context>
 <context>
-    <name>CertificateButton</name>
-    <message>
-        <source>%1 Issuer: %2 Valid: %3 to %4</source>
-        <translation>%1 Väljaandja: %2 Kehtib: %3 kuni %4</translation>
-    </message>
-</context>
-<context>
     <name>CertificateWidget</name>
     <message>
         <source> (Not effective)</source>
@@ -226,8 +219,8 @@
         <translation>Proovi uuesti</translation>
     </message>
     <message>
-        <source>Signing with an ID-card isn&apos;t possible yet. PIN2 code must be changed in DigiDoc4 application in order to sign. &lt;a href=&quot;https://www.id.ee/en/article/changing-id-card-pin-codes-and-puk-code/&quot;&gt;Additional information&lt;/a&gt;</source>
-        <translation>ID-kaardiga allkirjastamine ei ole veel võimalik. Allkirjastamiseks tuleb DigiDoc4 rakenduses PIN2-koodi muuta. &lt;a href=&quot;https://www.id.ee/artikkel/id-kaardi-pin-ja-puk-koodide-muutmine/&quot;&gt;Lisainfo&lt;/a&gt;</translation>
+        <source>Signing with an ID-card isn&apos;t possible yet. PIN2 code must be changed in DigiDoc4 application in order to sign. &lt;a href=&quot;https://www.id.ee/en/means-eid/id-card/id-card-pin-and-puk-codes&quot;&gt;Additional information&lt;/a&gt;</source>
+        <translation>ID-kaardiga allkirjastamine ei ole veel võimalik. Allkirjastamiseks tuleb DigiDoc4 rakenduses PIN2-koodi muuta. &lt;a href=&quot;https://www.id.ee/eid-vahendid/id-kaart/id-kaardi-pin-ja-puk-koodid&quot;&gt;Lisainfo&lt;/a&gt;</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -242,8 +235,8 @@
         <translation>Abi</translation>
     </message>
     <message>
-        <source>https://www.id.ee/en/article/how-to-check-that-your-id-card-reader-is-working/</source>
-        <translation>https://www.id.ee/artikkel/kuidas-kontrollida-id-kaardi-ja-lugeja-tookorras-olekut/</translation>
+        <source>https://www.id.ee/en/id-software/id-software-computers/card-reader-information</source>
+        <translation>https://www.id.ee/id-tarkvara/id-tarkvara-arvutile/kaardilugeja-info</translation>
     </message>
     <message>
         <source>Operation failed. More detailed information can be found in the log files.</source>
@@ -286,8 +279,8 @@
         <translation>Vali teine sertifikaat</translation>
     </message>
     <message>
-        <source>Operation failed. Make sure that the driver of the corresponding card reader is used. Read more &lt;a href=&quot;https://www.id.ee/en/article/using-pinpad-card-reader-drivers/&quot;&gt;here&lt;/a&gt;.</source>
-        <translation>Toiming ebaõnnestus. Palun veendu, et kasutusel on vastava kaardilugeja driver. Loe lähemalt &lt;a href=&quot;https://www.id.ee/artikkel/pinpad-kaardilugeja-draiverite-kasutamine/&quot;&gt;siit&lt;/a&gt;.</translation>
+        <source>Operation failed. Make sure that the driver of the corresponding card reader is used. Read more &lt;a href=&quot;https://www.id.ee/en/id-software/id-software-computers/card-reader-information&quot;&gt;here&lt;/a&gt;.</source>
+        <translation>Toiming ebaõnnestus. Palun veendu, et kasutusel on vastava kaardilugeja driver. Loe lähemalt &lt;a href=&quot;https://www.id.ee/id-tarkvara/id-tarkvara-arvutile/kaardilugeja-info&quot;&gt;siit&lt;/a&gt;.</translation>
     </message>
     <message>
         <source>The certificate of the ID card in the reader does not match the originally submitted certificate. Please insert the original ID card.</source>
