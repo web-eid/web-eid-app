@@ -7,6 +7,8 @@
 
 #include <QMetaType>
 
+#include <exception>
+
 class RetriableError
 {
     Q_GADGET
@@ -66,6 +68,8 @@ public:
         try {
             if (eptr)
                 std::rethrow_exception(eptr);
+        } catch (const electronic_id::AutoSelectFailed& error) {
+            value = RetriableError(error.reason());
         } catch (const pcsc_cpp::ScardServiceNotRunningError& /*error*/) {
             value = SMART_CARD_SERVICE_IS_NOT_RUNNING;
         } catch (const pcsc_cpp::ScardNoReadersError& /*error*/) {
