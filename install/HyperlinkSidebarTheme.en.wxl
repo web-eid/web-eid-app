@@ -36,7 +36,7 @@
   <String Id="SuccessHeader" Value="Setup successful" />
   <String Id="SuccessCacheHeader" Value="Cache successfully completed" />
   <String Id="SuccessInstallHeader" Value="Installation completed successfully." />
-  <String Id="SuccessInstallMessage" Value="Enable extension in the web browser to use the ID-card.&#xA;&#xA;1. Open browser&#xA;2. Go to Extensions&#xA;3. Enable Web eID&#xA;The guide can be found &lt;a href=&quot;https://www.id.ee/en/article/configuring-browsers-for-using-id-card/&quot;&gt;here&lt;/a&gt;." />
+  <String Id="SuccessInstallMessage" Value="Enable extension in the web browser to use the ID-card.&#xA;&#xA;1. Open browser&#xA;2. Go to Extensions&#xA;3. Enable Web eID&#xA;The guide can be found &lt;a href=&quot;https://www.id.ee/en/id-software/id-software-computers/configuring-web-browsers&quot;&gt;here&lt;/a&gt;." />
   <String Id="SuccessLayoutHeader" Value="Layout successfully completed" />
   <String Id="SuccessModifyHeader" Value="Modify successfully completed" />
   <String Id="SuccessRepairHeader" Value="Repair completed successfully." />

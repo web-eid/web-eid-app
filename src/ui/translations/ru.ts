@@ -13,13 +13,6 @@
     </message>
 </context>
 <context>
-    <name>CertificateButton</name>
-    <message>
-        <source>%1 Issuer: %2 Valid: %3 to %4</source>
-        <translation>%1 Выдавший: %2 Действительно: с %3 до %4</translation>
-    </message>
-</context>
-<context>
     <name>CertificateWidget</name>
     <message>
         <source> (Not effective)</source>
@@ -228,8 +221,8 @@
         <translation>Попробуйте еще раз</translation>
     </message>
     <message>
-        <source>Signing with an ID-card isn&apos;t possible yet. PIN2 code must be changed in DigiDoc4 application in order to sign. &lt;a href=&quot;https://www.id.ee/en/article/changing-id-card-pin-codes-and-puk-code/&quot;&gt;Additional information&lt;/a&gt;</source>
-        <translation>Подписание с помощью ID-карты ещё невозможно. Чтобы подписывать, необходимо изменить PIN2 в приложении DigiDoc4. &lt;a href=&quot;https://www.id.ee/ru/artikkel/poryadok-izmeneniya-pin-kodov-i-puk-koda-id-karty/&quot;&gt;Дополнительная информация&lt;/a&gt;</translation>
+        <source>Signing with an ID-card isn&apos;t possible yet. PIN2 code must be changed in DigiDoc4 application in order to sign. &lt;a href=&quot;https://www.id.ee/en/means-eid/id-card/id-card-pin-and-puk-codes&quot;&gt;Additional information&lt;/a&gt;</source>
+        <translation>Подписание с помощью ID-карты ещё невозможно. Чтобы подписывать, необходимо изменить PIN2 в приложении DigiDoc4. &lt;a href=&quot;https://www.id.ee/en/means-eid/id-card/id-card-pin-and-puk-codes&quot;&gt;Дополнительная информация&lt;/a&gt;</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -244,8 +237,8 @@
         <translation>Помощь</translation>
     </message>
     <message>
-        <source>https://www.id.ee/en/article/how-to-check-that-your-id-card-reader-is-working/</source>
-        <translation>https://www.id.ee/ru/artikkel/kak-proverit-rabochee-sostoyanie-id-karty-i-schityvatelya/</translation>
+        <source>https://www.id.ee/en/id-software/id-software-computers/card-reader-information</source>
+        <translation>https://www.id.ee/en/id-software/id-software-computers/card-reader-information</translation>
     </message>
     <message>
         <source>Operation failed. More detailed information can be found in the log files.</source>
@@ -288,8 +281,8 @@
         <translation>Выберите другой сертификат</translation>
     </message>
     <message>
-        <source>Operation failed. Make sure that the driver of the corresponding card reader is used. Read more &lt;a href=&quot;https://www.id.ee/en/article/using-pinpad-card-reader-drivers/&quot;&gt;here&lt;/a&gt;.</source>
-        <translation>Операция не удалась. Убедитесь, что используется драйвер соответствующего считывателя карт. Подробнее читайте &lt;a href=&quot;https://www.id.ee/ru/artikkel/ispolzovanie-drajverov-schityvatelya-kart-pinpad/&quot;&gt;здесь&lt;/a&gt;.</translation>
+        <source>Operation failed. Make sure that the driver of the corresponding card reader is used. Read more &lt;a href=&quot;https://www.id.ee/en/id-software/id-software-computers/card-reader-information&quot;&gt;here&lt;/a&gt;.</source>
+        <translation>Операция не удалась. Убедитесь, что используется драйвер соответствующего считывателя карт. Подробнее читайте &lt;a href=&quot;https://www.id.ee/en/id-software/id-software-computers/card-reader-information&quot;&gt;здесь&lt;/a&gt;.</translation>
     </message>
     <message>
         <source>The certificate of the ID card in the reader does not match the originally submitted certificate. Please insert the original ID card.</source>
